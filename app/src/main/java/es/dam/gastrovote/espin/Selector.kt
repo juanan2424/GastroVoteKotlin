@@ -37,7 +37,7 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
     Column(
         modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
     ) {
-        Text("ELIGE EL BAR",
+        Text(stringResource(R.string.subapartado1),
             fontSize = 15.sp,
             color = colorResource(R.color.marron),
             fontWeight = FontWeight(680)

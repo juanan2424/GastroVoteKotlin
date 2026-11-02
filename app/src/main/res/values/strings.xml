@@ -1,17 +1,13 @@
 <resources>
     <string name="app_name">GastroVote</string>
     <string name="titulo">GastroVote</string>
-    <string name="valoracion">Ruta de la tapa</string>
-    <string name="label_nombre_bar">Nombre del bar</string>
-    <string name="label_tapa_probada">Tapa que has probado</string>
-    <string name="label_precio">Precio (€)</string>
-    <string name="me_gusta">Me gusta</string>
-    <string name="me_gusta_question">Te ha gustado?</string>
-    <string name="me_gusta_exclamacion">¡Te gusta esta tapa!</string>
-    <string name="descuento">Descuento estudiante (10%)</string>
-    <string name="limpiar_button">LIMPIAR</string>
-    <string name="precio_button">CALCULAR PRECIO</string>
-    <string name="precio_final">Aqui aparecerá el precio final</string>
+    <string name="subtitulo">Ruta de la tapa</string>
+    <string name="subapartado1">ELIGE EL BAR</string>
+    <string name="subapartado2">TU RESEÑA</string>
+    <string name="tamano">Tamaño</string>
+
+
+
 
     <string-array name="bares">
         <item>Taberna La Marinera</item>
@@ -66,6 +62,12 @@
         <item>6.00</item>
         <item>3.50</item>
         <item>2.50</item>
+    </string-array>
+
+    <string-array name="raciones">
+        <item>Tapa</item>
+        <item>Media</item>
+        <item>Ración</item>
     </string-array>
 
 

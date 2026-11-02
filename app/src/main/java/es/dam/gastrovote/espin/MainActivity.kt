@@ -45,6 +45,7 @@ import es.dam.gastrovote.espin.ui.theme.GastroVoteTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowLeft
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.res.integerArrayResource
 import androidx.compose.ui.res.stringArrayResource
@@ -90,18 +91,15 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
         }
     }
 
+    var valorSeleccionadoRadioButton by remember { mutableIntStateOf(1) }
+
 
     Column(
         modifier = Modifier
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.banner_tapas),
-            contentDescription = "Banner",
-            modifier = Modifier
-                .fillMaxWidth()
-        )
+        banner()
 
         Column(
             modifier = Modifier
@@ -110,21 +108,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
 
-            Row() {
-                Text(
-                    stringResource(R.string.titulo),
-                    fontSize = 30.sp,
-                    color = colorResource(R.color.marron),
-                    fontWeight = FontWeight(500)
-                )
-            }
-
-            Row() {
-                Text(
-                    stringResource(R.string.valoracion),
-                    fontSize = 14.sp,
-                )
-            }
+            tituloYSubtitulo()
 
             SelectorBares(posicion_bar) {
                 posicion_bar = it
@@ -134,6 +118,37 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 bares[posicion_bar].meGusta = it
             }
 
+            resena()
+
         }
+    }
+}
+
+@Composable
+fun banner(){
+    Image(
+        painter = painterResource(id = R.drawable.banner_tapas),
+        contentDescription = "Banner",
+        modifier = Modifier
+            .fillMaxWidth()
+    )
+}
+
+@Composable
+fun tituloYSubtitulo(){
+    Row() {
+        Text(
+            stringResource(R.string.titulo),
+            fontSize = 30.sp,
+            color = colorResource(R.color.marron),
+            fontWeight = FontWeight(500)
+        )
+    }
+
+    Row() {
+        Text(
+            stringResource(R.string.subtitulo),
+            fontSize = 14.sp,
+        )
     }
 }
