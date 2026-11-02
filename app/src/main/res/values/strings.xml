@@ -12,6 +12,7 @@
     <string name="limpiar_button">LIMPIAR</string>
     <string name="precio_button">CALCULAR PRECIO</string>
     <string name="precio_final">Aqui aparecerá el precio final</string>
+
     <string-array name="bares">
         <item>Taberna La Marinera</item>
         <item>Bar El Rincón Murciano</item>
@@ -22,4 +23,51 @@
         <item>Taberna El Buen Tapeo</item>
         <item>Bar La Caña Dorada</item>
     </string-array>
+
+    <string-array name="tapas">
+        <item>Marinera</item>
+        <item>Ensaladilla murciana</item>
+        <item>Pulpo al horno</item>
+        <item>Croquetas caseras</item>
+        <item>Patatas bravas</item>
+        <item>Magra con tomate</item>
+        <item>Caballito</item>
+        <item>Tortilla de patatas</item>
+    </string-array>
+
+    <string-array name="descripciones">
+        <item>Rosquilla crujiente con ensaladilla y anchoa.</item>
+        <item>Ensaladilla tradicional murciana con patata y atún.</item>
+        <item>Pulpo tierno asado con aceite y especias.</item>
+        <item>Croquetas artesanales cremosas con relleno casero.</item>
+        <item>Patatas acompañadas de salsa ligeramente picante.</item>
+        <item>Magro de cerdo guisado con tomate natural.</item>
+        <item>Langostino rebozado y frito, crujiente por fuera.</item>
+        <item>Tortilla española jugosa elaborada con patata y huevo.</item>
+    </string-array>
+
+    <integer-array name="estrellas">
+        <item>5</item>
+        <item>4</item>
+        <item>3</item>
+        <item>5</item>
+        <item>2</item>
+        <item>4</item>
+        <item>3</item>
+        <item>5</item>
+    </integer-array>
+
+    <string-array name="precios">
+        <item>3.50</item>
+        <item>4.00</item>
+        <item>5.50</item>
+        <item>3.00</item>
+        <item>4.50</item>
+        <item>6.00</item>
+        <item>3.50</item>
+        <item>2.50</item>
+    </string-array>
+
+
+
 </resources>

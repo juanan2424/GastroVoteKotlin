@@ -46,7 +46,7 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
         Row(
             modifier = Modifier.fillMaxWidth()
         ) {
-            Boton(Icons.Default.ArrowLeft, posicion_bar){
+            Boton(Icons.Default.ArrowLeft){
                 cambiarPosicion(
                     if(posicion_bar-1<0)
                         bares.lastIndex
@@ -69,9 +69,9 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
                     )
             }
 
-            Boton(Icons.Default.ArrowRight, posicion_bar){
+            Boton(Icons.Default.ArrowRight){
                 cambiarPosicion(
-                    if(posicion_bar+1>7)
+                    if(posicion_bar+1>bares.lastIndex)
                         0
                     else
                         posicion_bar + 1
@@ -82,7 +82,7 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
 }
 
 @Composable
-fun Boton(icono: ImageVector, posicion_bar: Int, cambiarPosicion: () -> Unit){
+fun Boton(icono: ImageVector, cambiarPosicion: () -> Unit){
     IconButton(
         onClick = {
             cambiarPosicion()

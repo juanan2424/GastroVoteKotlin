@@ -45,6 +45,9 @@ import es.dam.gastrovote.espin.ui.theme.GastroVoteTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowLeft
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.res.integerArrayResource
+import androidx.compose.ui.res.stringArrayResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,11 +68,28 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
     var posicion_bar by remember { mutableStateOf(0) }
 
-    var precio_final by remember { mutableStateOf("Aqui aparecerá el precio final") }
-    var nombre_tapa by remember { mutableStateOf("") }
-    var precio by remember { mutableStateOf("") }
-    var checked_switch by remember { mutableStateOf(false) }
-    var checked_box by remember { mutableStateOf(false) }
+    val nombres = stringArrayResource(R.array.bares)
+    val tapas = stringArrayResource(R.array.tapas)
+    val descripcion = stringArrayResource(R.array.descripciones)
+    val estrellas = integerArrayResource(R.array.estrellas)
+    val precio = stringArrayResource(R.array.precios)
+    var contador =0
+    val bares = remember {
+        mutableStateListOf<Bar>().apply {
+            for (nombre in nombres) {
+                add(Bar(
+                    nombre,
+                    tapas[contador],
+                    descripcion[contador],
+                    estrellas[contador].toInt(),
+                    precio[contador].toDouble() )
+                )
+
+                contador++
+            }
+        }
+    }
+
 
     Column(
         modifier = Modifier
@@ -77,7 +97,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState())
     ) {
         Image(
-            painter = painterResource( id = R.drawable.banner_tapas),
+            painter = painterResource(id = R.drawable.banner_tapas),
             contentDescription = "Banner",
             modifier = Modifier
                 .fillMaxWidth()
@@ -110,98 +130,10 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 posicion_bar = it
             }
 
-            Column(
-                modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
-            ) {
-                Text(stringResource(R.string.label_tapa_probada))
-                OutlinedTextField(
-                    value = nombre_tapa,
-                    onValueChange = { nombre_tapa = it },
-                )
-            }
-
-            Column(
-                modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
-            ) {
-                Text(stringResource(R.string.label_precio))
-                OutlinedTextField(
-                    value = precio,
-                    onValueChange = { precio = it },
-                )
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(stringResource(R.string.me_gusta))
-                Switch(
-                    checked = checked_switch,
-                    onCheckedChange = {
-                        checked_switch=!checked_switch
-                    }
-                )
-                if(checked_switch)
-                    Text(stringResource(R.string.me_gusta_exclamacion))
-                else
-                    Text(stringResource(R.string.me_gusta_question))
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked=checked_box,
-                    onCheckedChange = {
-                        checked_box = !checked_box
-                    }
-                )
-                Text(stringResource(R.string.descuento))
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedButton(
-                    onClick = {
-                    })
-                { Text(stringResource(R.string.precio_button)) }
-
-                Button(
-                    onClick = {}
-                ) { Text(stringResource(R.string.limpiar_button))}
-            }
-
-            Row() {
-                Text(precio_final)
+            TarjetaBar(bares[posicion_bar]){
+                bares[posicion_bar].meGusta = it
             }
 
         }
-
     }
-
-    }
-
-
-
-fun validar(nombre_bar : String, nombre_tapa : String, precio : String, context : Context) : Boolean {
-
-    if (nombre_bar.isEmpty() or nombre_tapa.isEmpty()) {
-        Toast.makeText(context, "Indica bar y tapa", Toast.LENGTH_SHORT).show()
-        return false
-    }
-
-
-    if (precio.isEmpty()) {
-        Toast.makeText(context, "precio por encima de 0", Toast.LENGTH_SHORT).show()
-        return false
-    }
-
-    if (precio.toDouble() <= 0) {
-        Toast.makeText(context, "precio por encima de 0", Toast.LENGTH_SHORT).show()
-        return false
-    }
-    return true
 }
