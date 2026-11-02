@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">GastroVote</string>
+    <string name="titulo">GastroVote</string>
+    <string name="valoracion">Valora tu tapa</string>
+    <string name="label_nombre_bar">Nombre del bar</string>
+    <string name="label_tapa_probada">Tapa que has probado</string>
+    <string name="label_precio">Precio (€)</string>
+    <string name="me_gusta">Me gusta</string>
+    <string name="me_gusta_question">Te ha gustado?</string>
+    <string name="me_gusta_exclamacion">¡Te gusta esta tapa!</string>
+    <string name="descuento">Descuento estudiante (10%)</string>
+    <string name="limpiar_button">LIMPIAR</string>
+    <string name="precio_button">CALCULAR PRECIO</string>
+    <string name="precio_final">Aqui aparecerá el precio final</string>
+</resources>
