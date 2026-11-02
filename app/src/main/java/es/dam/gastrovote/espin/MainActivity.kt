@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -61,7 +63,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun PantallaValoracion(modifier: Modifier = Modifier) {
 
-    val context = LocalContext.current
+    var posicion_bar by remember { mutableStateOf(0) }
 
     var precio_final by remember { mutableStateOf("Aqui aparecerá el precio final") }
     var nombre_tapa by remember { mutableStateOf("") }
@@ -70,7 +72,9 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
     var checked_box by remember { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier.statusBarsPadding()
+        modifier = Modifier
+            .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
     ) {
         Image(
             painter = painterResource( id = R.drawable.banner_tapas),
@@ -102,7 +106,9 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 )
             }
 
-            SelectorBares()
+            SelectorBares(posicion_bar) {
+                posicion_bar = it
+            }
 
             Column(
                 modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)

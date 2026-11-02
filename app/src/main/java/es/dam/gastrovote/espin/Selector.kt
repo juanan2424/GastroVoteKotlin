@@ -30,9 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SelectorBares(){
-
-    var posicion_bar by remember { mutableStateOf(0) }
+fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
 
     val bares = stringArrayResource(R.array.bares)
 
@@ -49,10 +47,12 @@ fun SelectorBares(){
             modifier = Modifier.fillMaxWidth()
         ) {
             Boton(Icons.Default.ArrowLeft, posicion_bar){
-                if(posicion_bar-1<0)
-                    posicion_bar=7
-                else
-                    posicion_bar--
+                cambiarPosicion(
+                    if(posicion_bar-1<0)
+                        bares.lastIndex
+                    else
+                        posicion_bar - 1
+                )
             }
 
             Column(
@@ -70,10 +70,12 @@ fun SelectorBares(){
             }
 
             Boton(Icons.Default.ArrowRight, posicion_bar){
-                if(posicion_bar+1>7)
-                    posicion_bar=0
-                else
-                    posicion_bar++
+                cambiarPosicion(
+                    if(posicion_bar+1>7)
+                        0
+                    else
+                        posicion_bar + 1
+                )
             }
         }
     }
