@@ -6,15 +6,21 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -28,10 +34,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.dam.gastrovote.espin.ui.theme.GastroVoteTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowLeft
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,123 +64,121 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     var precio_final by remember { mutableStateOf("Aqui aparecerá el precio final") }
-    var nombre_bar by remember { mutableStateOf("") }
     var nombre_tapa by remember { mutableStateOf("") }
     var precio by remember { mutableStateOf("") }
     var checked_switch by remember { mutableStateOf(false) }
     var checked_box by remember { mutableStateOf(false) }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(PaddingValues(15.dp)),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        modifier = Modifier.statusBarsPadding()
     ) {
-        Row() {
-            Text(
-                stringResource(R.string.titulo),
-                fontSize = 33.sp,
-                color = colorResource(R.color.purple_700)
-            )
-        }
-
-        Row() {
-            Text(
-                stringResource(R.string.valoracion),
-                fontSize = 19.sp,
-            )
-        }
-
-        // Lo he tenido que hacer asi pq no he conseguido poner el label en el textField
-        Column(
-            modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
-        ) {
-            Text(stringResource(R.string.label_nombre_bar))
-            OutlinedTextField(
-                value = nombre_bar,
-                onValueChange = { nombre_bar = it},
-            )
-        }
+        Image(
+            painter = painterResource( id = R.drawable.banner_tapas),
+            contentDescription = "Banner",
+            modifier = Modifier
+                .fillMaxWidth()
+        )
 
         Column(
-            modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 15.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(stringResource(R.string.label_tapa_probada))
-            OutlinedTextField(
-                value = nombre_tapa,
-                onValueChange = { nombre_tapa = it },
-            )
-        }
 
-        Column(
-            modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
-        ) {
-            Text(stringResource(R.string.label_precio))
-            OutlinedTextField(
-                value = precio,
-                onValueChange = { precio = it },
-            )
-        }
+            Row() {
+                Text(
+                    stringResource(R.string.titulo),
+                    fontSize = 30.sp,
+                    color = colorResource(R.color.marron),
+                    fontWeight = FontWeight(500)
+                )
+            }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.me_gusta))
-            Switch(
-                checked = checked_switch,
-                onCheckedChange = {
-                    checked_switch=!checked_switch
-                }
-            )
-            if(checked_switch)
-                Text(stringResource(R.string.me_gusta_exclamacion))
-            else
-                Text(stringResource(R.string.me_gusta_question))
-        }
+            Row() {
+                Text(
+                    stringResource(R.string.valoracion),
+                    fontSize = 14.sp,
+                )
+            }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Checkbox(
-                checked=checked_box,
-                onCheckedChange = {
-                    checked_box = !checked_box
-                }
-            )
-            Text(stringResource(R.string.descuento))
-        }
+            SelectorBares()
 
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OutlinedButton(
-                onClick = {
-                    if (validar(nombre_bar, nombre_tapa, precio, context)){
-                        precio_final = "Tapa: "+nombre_tapa +
-                                " Bar: " + nombre_bar+
-                                "Precio: " + precio
+            Column(
+                modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
+            ) {
+                Text(stringResource(R.string.label_tapa_probada))
+                OutlinedTextField(
+                    value = nombre_tapa,
+                    onValueChange = { nombre_tapa = it },
+                )
+            }
 
+            Column(
+                modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
+            ) {
+                Text(stringResource(R.string.label_precio))
+                OutlinedTextField(
+                    value = precio,
+                    onValueChange = { precio = it },
+                )
+            }
 
-
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(stringResource(R.string.me_gusta))
+                Switch(
+                    checked = checked_switch,
+                    onCheckedChange = {
+                        checked_switch=!checked_switch
                     }
-                })
-            { Text(stringResource(R.string.precio_button)) }
+                )
+                if(checked_switch)
+                    Text(stringResource(R.string.me_gusta_exclamacion))
+                else
+                    Text(stringResource(R.string.me_gusta_question))
+            }
 
-            Button(
-                onClick = {}
-            ) { Text(stringResource(R.string.limpiar_button))}
-        }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked=checked_box,
+                    onCheckedChange = {
+                        checked_box = !checked_box
+                    }
+                )
+                Text(stringResource(R.string.descuento))
+            }
 
-        Row() {
-            Text(precio_final)
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedButton(
+                    onClick = {
+                    })
+                { Text(stringResource(R.string.precio_button)) }
+
+                Button(
+                    onClick = {}
+                ) { Text(stringResource(R.string.limpiar_button))}
+            }
+
+            Row() {
+                Text(precio_final)
+            }
+
         }
 
     }
 
-}
+    }
+
+
 
 fun validar(nombre_bar : String, nombre_tapa : String, precio : String, context : Context) : Boolean {
 

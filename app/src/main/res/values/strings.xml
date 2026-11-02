@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">GastroVote</string>
     <string name="titulo">GastroVote</string>
-    <string name="valoracion">Valora tu tapa</string>
+    <string name="valoracion">Ruta de la tapa</string>
     <string name="label_nombre_bar">Nombre del bar</string>
     <string name="label_tapa_probada">Tapa que has probado</string>
     <string name="label_precio">Precio (€)</string>
@@ -12,4 +12,14 @@
     <string name="limpiar_button">LIMPIAR</string>
     <string name="precio_button">CALCULAR PRECIO</string>
     <string name="precio_final">Aqui aparecerá el precio final</string>
+    <string-array name="bares">
+        <item>Taberna La Marinera</item>
+        <item>Bar El Rincón Murciano</item>
+        <item>La Tasca del Puerto</item>
+        <item>Mesón Los Olivos</item>
+        <item>Bar La Esquina</item>
+        <item>Restaurante El Fogón</item>
+        <item>Taberna El Buen Tapeo</item>
+        <item>Bar La Caña Dorada</item>
+    </string-array>
 </resources>
