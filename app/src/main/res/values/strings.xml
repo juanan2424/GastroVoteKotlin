@@ -5,6 +5,7 @@
     <string name="subapartado1">ELIGE EL BAR</string>
     <string name="subapartado2">TU RESEÑA</string>
     <string name="tamano">Tamaño</string>
+    <string name="puntuacion">Puntuación</string>
 
 
 
@@ -43,7 +44,7 @@
     </string-array>
 
     <integer-array name="estrellas">
-        <item>5</item>
+        <item>1</item>
         <item>4</item>
         <item>3</item>
         <item>5</item>
@@ -70,6 +71,12 @@
         <item>Ración</item>
     </string-array>
 
-
+    <string-array name="string_estrellas">
+        <item>Sin puntuar</item>
+        <item>Mejorable</item>
+        <item>Correcta</item>
+        <item>Muy buena</item>
+        <item>Espectacular</item>
+    </string-array>
 
 </resources>

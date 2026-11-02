@@ -118,7 +118,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
                 bares[posicion_bar].meGusta = it
             }
 
-            resena()
+            resena(bares[posicion_bar])
 
         }
     }

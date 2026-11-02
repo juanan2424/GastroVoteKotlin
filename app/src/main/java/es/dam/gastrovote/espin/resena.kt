@@ -5,6 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun resena(){
+fun resena(bar: Bar){
 
     var valorSeleccionado by remember { mutableIntStateOf(1) }
 
@@ -41,6 +46,8 @@ fun resena(){
             valorSeleccionado = it
         }
 
+        estrellas(bar)
+
     }
 
 }
@@ -52,7 +59,7 @@ fun radioButtons(valorSeleccionado : Int, cambiarSeleccion: (Int) -> Unit ){
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(stringResource(R.string.tamano),
-            fontSize = 13.sp,
+            fontSize = 15.sp,
             fontWeight = FontWeight(550)
         )
 
@@ -66,6 +73,46 @@ fun radioButtons(valorSeleccionado : Int, cambiarSeleccion: (Int) -> Unit ){
             Text(stringArrayResource(R.array.raciones)[valor-1],
                 fontSize = 13.sp
             )
+        }
+
+    }
+}
+
+@Composable
+fun estrellas(bar: Bar){
+    Column() {
+        Text(stringResource(R.string.puntuacion),
+            fontSize = 15.sp,
+            fontWeight = FontWeight(550)
+        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            for(valor in 1..5){
+                if(bar.estrellas.toInt() >= valor)
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = null,
+                        tint = colorResource(R.color.amarillo_estrella),
+                        modifier = Modifier.size(38.dp)
+                    )
+                else
+                    Icon(
+                        imageVector = Icons.Default.StarBorder,
+                        contentDescription = null,
+                        tint = colorResource(R.color.amarillo_estrella),
+                        modifier = Modifier.size(38.dp)
+                    )
+            }
+
+            Row(
+                modifier = Modifier.padding(start = 10.dp)
+            ){
+                Text(stringArrayResource(R.array.string_estrellas)[bar.estrellas.toInt()-1],
+                    fontSize = 16.sp,
+                )
+            }
         }
 
     }
