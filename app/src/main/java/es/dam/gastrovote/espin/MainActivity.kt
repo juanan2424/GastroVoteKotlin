@@ -138,7 +138,8 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             }
 
             botones(
-                onLimpiar = { limpiarFormulario()}
+                onLimpiar = { limpiarFormulario()},
+                resena
             )
 
         }
