@@ -6,7 +6,15 @@
     <string name="subapartado2">TU RESEÑA</string>
     <string name="tamano">Tamaño</string>
     <string name="puntuacion">Puntuación</string>
-
+    <string name="calidad">Calidad-Precio</string>
+    <string name="vegetariana">Vegetariana</string>
+    <string name="sin_gluten">Sin gluten</string>
+    <string name="picante">Picante</string>
+    <string name="me_gusta">Me gusta</string>
+    <string name="te_gusta">¡Te gusta esta tapa!</string>
+    <string name="no_te_gusta">¡No te gusta esta tapa!</string>
+    <string name="descuento_estudiante">Descuento estudiante (10%)</string>
+    <string name="comentario">Introduce aquí tu comentario</string>
 
 
 

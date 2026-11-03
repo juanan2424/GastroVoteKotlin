@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -98,6 +99,7 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
         modifier = Modifier
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
     ) {
         banner()
 
