@@ -1,7 +1,5 @@
 package es.dam.gastrovote.espin
 
-import android.widget.CheckBox
-import android.widget.Switch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,8 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Checkbox
@@ -43,9 +39,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun resena(bar: Bar){
+fun FormularioResena( resena: Resena,
+    onLimpiarDisponible : (() -> Unit) -> Unit
+){
 
-    var valorSeleccionado by remember { mutableIntStateOf(1) }
+    var tamano by remember { mutableIntStateOf(1) }
 
     var numEstrellas by remember { mutableIntStateOf(1) }
 
@@ -61,6 +59,20 @@ fun resena(bar: Bar){
 
     var comentario by remember { mutableStateOf("") }
 
+    val limpiarFormulario = {
+        tamano = 1
+        numEstrellas = 1
+        calidad = 5
+        vegetariana = false
+        sin_gluten = false
+        picante = false
+        me_gusta = false
+        descuento_estudiante = false
+        comentario = ""
+    }
+
+    onLimpiarDisponible(limpiarFormulario)
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -72,16 +84,19 @@ fun resena(bar: Bar){
             fontWeight = FontWeight(680)
         )
 
-        radioButtons(valorSeleccionado){
-            valorSeleccionado = it
+        radioButtons(tamano){
+            tamano = it
+            resena.tamano = it
         }
 
         estrellas( numEstrellas){
             numEstrellas = it
+            resena.numEstrellas = it
         }
 
         calidadPrecio(calidad){
             calidad = it
+            resena.calidad = it
         }
 
         Row(
@@ -90,6 +105,7 @@ fun resena(bar: Bar){
         ) {
             checkBox(vegetariana){
                 vegetariana = it
+                resena.vegetariana = it
             }
             Text(stringResource(R.string.vegetariana),
                 fontSize = 14.sp
@@ -98,6 +114,7 @@ fun resena(bar: Bar){
 
             checkBox(sin_gluten){
                 sin_gluten = it
+                resena.sin_gluten = it
             }
             Text(stringResource(R.string.sin_gluten),
                 fontSize = 14.sp
@@ -106,6 +123,7 @@ fun resena(bar: Bar){
 
             checkBox(picante){
                 picante = it
+                resena.picante = it
             }
             Text(stringResource(R.string.picante),
                 fontSize = 14.sp
@@ -114,14 +132,17 @@ fun resena(bar: Bar){
 
         meGusta(me_gusta){
             me_gusta=it
+            resena.me_gusta = it
         }
 
         descuentoEstudiante(descuento_estudiante){
             descuento_estudiante=it
+            resena.descuento_estudiante = it
         }
 
         comentario(comentario){
             comentario = it
+            resena.comentario = it
         }
 
     }
@@ -129,7 +150,7 @@ fun resena(bar: Bar){
 }
 
 @Composable
-fun radioButtons(valorSeleccionado : Int, cambiarSeleccion: (Int) -> Unit ){
+fun radioButtons(tamano : Int, cambiarTamano: (Int) -> Unit ){
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -141,9 +162,9 @@ fun radioButtons(valorSeleccionado : Int, cambiarSeleccion: (Int) -> Unit ){
 
         for (valor in 1..3){
             RadioButton(
-                selected = valorSeleccionado==valor,
+                selected = tamano==valor,
                 onClick = {
-                    cambiarSeleccion(valor)
+                    cambiarTamano(valor)
                 }
             )
             Text(stringArrayResource(R.array.raciones)[valor-1],
@@ -201,9 +222,10 @@ fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit){
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ){
+fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ) {
     Column() {
-        Text(stringResource(R.string.calidad),
+        Text(
+            stringResource(R.string.calidad),
             fontSize = 15.sp,
             fontWeight = FontWeight(550)
         )
@@ -215,7 +237,7 @@ fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ){
             Slider(
                 modifier = Modifier.weight(1f),
                 value = calidad.toFloat(),
-                onValueChange = {onCalidadChange(it.toInt()) },
+                onValueChange = { onCalidadChange(it.toInt()) },
                 valueRange = 1f..10f,
                 colors = SliderDefaults.colors(
                     activeTrackColor = colorResource(R.color.marron),
@@ -231,7 +253,8 @@ fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ){
 
             )
 
-            Text((calidad.toString() + "/10"),
+            Text(
+                (calidad.toString() + "/10"),
                 modifier = Modifier.width(45.dp),
                 fontSize = 15.sp,
                 fontWeight = FontWeight(550)
@@ -240,9 +263,7 @@ fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ){
         }
 
     }
-
 }
-
 
 @Composable
 fun checkBox(marcado: Boolean, onCheckboxChange: (Boolean) -> Unit){

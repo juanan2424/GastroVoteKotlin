@@ -46,6 +46,7 @@ import es.dam.gastrovote.espin.ui.theme.GastroVoteTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowLeft
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.res.integerArrayResource
@@ -92,7 +93,12 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
         }
     }
 
-    var valorSeleccionadoRadioButton by remember { mutableIntStateOf(1) }
+    var limpiarFormulario: () -> Unit = {}
+
+    var resena by remember { mutableStateOf(Resena(
+        nombre_bar = bares[posicion_bar].nombre,
+        nombre_tapa = bares[posicion_bar].tapa
+    )) }
 
 
     Column(
@@ -114,13 +120,26 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
             SelectorBares(posicion_bar) {
                 posicion_bar = it
+
+                resena = Resena(
+                    nombre_bar = bares[posicion_bar].nombre,
+                    nombre_tapa = bares[posicion_bar].tapa
+                )
+
+                limpiarFormulario()
             }
 
             TarjetaBar(bares[posicion_bar]){
                 bares[posicion_bar].meGusta = it
             }
 
-            resena(bares[posicion_bar])
+            FormularioResena(resena) {
+                limpiarFormulario = it
+            }
+
+            botones(
+                onLimpiar = { limpiarFormulario()}
+            )
 
         }
     }
