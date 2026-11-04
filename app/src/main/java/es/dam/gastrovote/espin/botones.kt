@@ -17,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -60,11 +61,11 @@ fun botones(
                 },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colorResource(R.color.purple_200)
+                    containerColor = MaterialTheme.colorScheme.secondary
                 )
             ) {
                 Text(stringResource(R.string.limpiar),
-                    color = colorResource(R.color.purple_700)
+                    color = MaterialTheme.colorScheme.surfaceVariant
                 )
             }
 
@@ -74,7 +75,7 @@ fun botones(
                 },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colorResource(R.color.marron)
+                    containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
                 Text(stringResource(R.string.publicar))

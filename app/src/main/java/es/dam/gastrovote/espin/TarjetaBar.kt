@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,8 +42,8 @@ fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors( containerColor = colorResource(R.color.naranja_suave)),
-        border = BorderStroke(2.dp, colorResource(R.color.marron)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiary),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(
@@ -56,7 +57,7 @@ fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
                 Text(bar.tapa,
                     fontSize = 17.sp,
                     fontWeight = FontWeight(700),
-                    color = colorResource(R.color.marron)
+                    color = MaterialTheme.colorScheme.primary
                     )
 
                 IconToggleButton(
@@ -74,8 +75,8 @@ fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
                         ).show()
                     },
                     colors = IconButtonDefaults.iconToggleButtonColors(
-                        contentColor = colorResource(R.color.marron),
-                        checkedContentColor = colorResource(R.color.marron)
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        checkedContentColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Icon(
@@ -93,7 +94,7 @@ fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
             ) {
                 Text(bar.descripcion,
                     fontSize = 12.sp,
-                    color = colorResource(R.color.gris)
+                    color = MaterialTheme.colorScheme.outlineVariant
                 )
             }
 

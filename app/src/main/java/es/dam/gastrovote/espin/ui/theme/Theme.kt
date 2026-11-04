@@ -1,53 +1,60 @@
 package es.dam.gastrovote.espin.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
+// MODO OSCURO
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFFD9A066),       // Marrón claro
+    secondary = Color(0xFFA984D6),     // Lila oscuro
+    tertiary = Color(0xFFFFBD75),      // Naranja claro
+    surfaceVariant = Color(0xFFD0B5FF), // Morado claro
+    background = Color(0xFF121212),    // Fondo oscuro
+    surface = Color(0xFF242124),       // Fondos de componentes
+    outlineVariant = Color(0xFF303030),
+    onPrimary = Color(0xFF24170A),
+    onSecondary = Color(0xFF21152D),
+    onTertiary = Color(0xFF281707),
+
+    onBackground = Color(0xFFF5F0EA),
+    onSurface = Color(0xFFF5F0EA),
+
+    outline = Color(0xFFB98A5A)
 )
 
+// MODO CLARO
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = Color(0xFF894A00),       // Marrón
+    secondary = Color(0xFFD5B7FB),     // Lila
+    tertiary = Color(0xFFFFF0E4),      // Naranja
+    surfaceVariant = Color(0xFF3700B3),
+    background = Color.White,          // Fondo blanco
+    surface = Color.White,             // Superficie blanca
+    outlineVariant = Color(0xFF4B4B4B),
     onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    onSecondary = Color(0xFF29202F),
+    onTertiary = Color(0xFF30200D),
+
+    onBackground = Color(0xFF29231F),
+    onSurface = Color(0xFF29231F),
+
+    outline = Color(0xFF894A00)
 )
 
 @Composable
 fun GastroVoteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (darkTheme) {
+        DarkColorScheme
+    } else {
+        LightColorScheme
     }
 
     MaterialTheme(

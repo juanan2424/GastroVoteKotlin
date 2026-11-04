@@ -17,6 +17,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -37,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import es.dam.gastrovote.espin.estiloTexto
+import es.dam.gastrovote.espin.estiloTextoSecundario
 
 @Composable
 fun FormularioResena( resena: Resena,
@@ -79,9 +82,7 @@ fun FormularioResena( resena: Resena,
             .padding(top = 7.dp)
     ) {
         Text(stringResource(R.string.subapartado2),
-            fontSize = 15.sp,
-            color = colorResource(R.color.marron),
-            fontWeight = FontWeight(680)
+            style = estiloTexto()
         )
 
         radioButtons(tamano){
@@ -156,8 +157,7 @@ fun radioButtons(tamano : Int, cambiarTamano: (Int) -> Unit ){
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(stringResource(R.string.tamano),
-            fontSize = 15.sp,
-            fontWeight = FontWeight(550)
+            style = estiloTextoSecundario()
         )
 
         for (valor in 1..3){
@@ -181,8 +181,7 @@ fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit) {
     Column() {
         Text(
             stringResource(R.string.puntuacion),
-            fontSize = 15.sp,
-            fontWeight = FontWeight(550)
+            style = estiloTextoSecundario()
         )
 
         Row(
@@ -222,8 +221,7 @@ fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ) {
     Column() {
         Text(
             stringResource(R.string.calidad),
-            fontSize = 15.sp,
-            fontWeight = FontWeight(550)
+            style = estiloTextoSecundario()
         )
 
         Row(
@@ -236,14 +234,14 @@ fun calidadPrecio(calidad: Int, onCalidadChange: (Int) -> Unit ) {
                 onValueChange = { onCalidadChange(it.toInt()) },
                 valueRange = 1f..10f,
                 colors = SliderDefaults.colors(
-                    activeTrackColor = colorResource(R.color.marron),
-                    inactiveTrackColor = colorResource(R.color.gris)
+                    activeTrackColor = MaterialTheme.colorScheme.primary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
                 ),
                 thumb = {
                     Box(
                         modifier = Modifier
                             .size(20.dp) // Ajusta el tamaño de la bola aquí
-                            .background(colorResource(R.color.marron), shape = CircleShape)
+                            .background(MaterialTheme.colorScheme.primary, shape = CircleShape)
                     )
                 }
 
@@ -277,8 +275,7 @@ fun meGusta(me_gusta: Boolean, onMeGustaChange: (Boolean) -> Unit ){
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(stringResource(R.string.me_gusta),
-            fontSize = 15.sp,
-            fontWeight = FontWeight(550)
+            style = estiloTextoSecundario()
         )
 
         Switch(

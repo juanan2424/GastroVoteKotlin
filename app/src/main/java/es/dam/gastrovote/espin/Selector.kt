@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.ArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import es.dam.gastrovote.espin.estiloTexto
 
 @Composable
 fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
@@ -38,9 +40,7 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
         modifier= Modifier.padding(top = 8.dp, bottom = 8.dp)
     ) {
         Text(stringResource(R.string.subapartado1),
-            fontSize = 15.sp,
-            color = colorResource(R.color.marron),
-            fontWeight = FontWeight(680)
+            style= estiloTexto()
         )
 
         Row(
@@ -65,7 +65,7 @@ fun SelectorBares(posicion_bar: Int, cambiarPosicion: (Int) -> Unit){
                 )
                 Text("Bar " + (posicion_bar+1) + " de " + bares.size,
                     fontSize = 14.sp,
-                    color = colorResource(R.color.gris)
+                    color = MaterialTheme.colorScheme.outlineVariant
                     )
             }
 
@@ -88,8 +88,8 @@ fun Boton(icono: ImageVector, cambiarPosicion: () -> Unit){
             cambiarPosicion()
         },
         colors = IconButtonDefaults.outlinedIconButtonColors(
-            contentColor = colorResource(R.color.purple_700),
-            containerColor = colorResource(R.color.purple_200)
+            contentColor = MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = MaterialTheme.colorScheme.secondary
         )
     ) {
         Icon(

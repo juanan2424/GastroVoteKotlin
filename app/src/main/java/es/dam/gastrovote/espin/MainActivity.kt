@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.ArrowLeft
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -208,11 +209,10 @@ fun tituloYSubtitulo(){
         Text(
             stringResource(R.string.titulo),
             fontSize = 30.sp,
-            color = colorResource(R.color.marron),
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight(500)
         )
     }
-
     Row() {
         Text(
             stringResource(R.string.subtitulo),
@@ -246,7 +246,7 @@ fun mostarResena(mostrarCaja: Boolean, resena: Resena){
             Card (
                 modifier = Modifier
                     .fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = colorResource(R.color.naranja_suave)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiary),
                 shape = RoundedCornerShape(16.dp)
             ){
                 Column(
