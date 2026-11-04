@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -46,11 +47,16 @@ import es.dam.gastrovote.espin.ui.theme.GastroVoteTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowLeft
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.res.integerArrayResource
 import androidx.compose.ui.res.stringArrayResource
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -97,9 +103,11 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
     var resena by remember { mutableStateOf(Resena(
         nombre_bar = bares[posicion_bar].nombre,
-        nombre_tapa = bares[posicion_bar].tapa
+        nombre_tapa = bares[posicion_bar].tapa,
+        precio_tapa = bares[posicion_bar].precio
     )) }
 
+    val listaResenas = remember {mutableStateListOf<Resena>()}
 
     Column(
         modifier = Modifier
@@ -123,7 +131,8 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
                 resena = Resena(
                     nombre_bar = bares[posicion_bar].nombre,
-                    nombre_tapa = bares[posicion_bar].tapa
+                    nombre_tapa = bares[posicion_bar].tapa,
+                    precio_tapa = bares[posicion_bar].precio
                 )
 
                 limpiarFormulario()
@@ -139,8 +148,26 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
             botones(
                 onLimpiar = { limpiarFormulario()},
-                resena
+                onPublicarResena = {
+                    val posicionListaResena = listaResenas.indexOfFirst {
+                        it.nombre_bar == resena.nombre_bar
+                    }
+
+                    if(posicionListaResena == -1)
+                        listaResenas.add(resena)
+                    else
+                        listaResenas[posicionListaResena] = resena
+
+                },
             )
+
+            val resenaGuardada = listaResenas.find { it.nombre_bar == bares[posicion_bar].nombre }
+
+            if ((resenaGuardada != null)){
+                mostarResena(true, resenaGuardada)
+            }
+
+            barraProgreso(listaResenas.size)
 
         }
     }
@@ -173,4 +200,114 @@ fun tituloYSubtitulo(){
             fontSize = 14.sp,
         )
     }
+}
+
+@Composable
+fun barraProgreso(visitados: Int){
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Text("Rutas " + visitados + " de 8 bares")
+
+        LinearProgressIndicator(
+            progress = {
+                visitados / 8f
+            }
+        )
+    }
+}
+
+
+@Composable
+fun mostarResena(mostrarCaja: Boolean, resena: Resena){
+    Row() {
+        if(mostrarCaja)
+            Card (
+                modifier = Modifier
+                    .fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = colorResource(R.color.naranja_suave)),
+                shape = RoundedCornerShape(16.dp)
+            ){
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(6.dp)
+                ) {
+                    Text( resena.nombre_tapa + " · " +resena.nombre_bar)
+
+                    Row() {
+                        Text(stringArrayResource(R.array.raciones)[resena.tamano-1])
+
+                        Text(
+                            " · " +
+                                    stringResource(R.string.puntuacion) +
+                                    "/5 ("
+                                    + stringArrayResource(R.array.string_estrellas)[resena.numEstrellas-1] +
+                                    ")"
+                        )
+                    }
+
+                    Row() {
+                        Text(
+                            "Calidad-precio: " +
+                                    resena.calidad+
+                                    "/10 · Me gusta: "+
+                                    if (resena.me_gusta)
+                                        "Sí"
+                                    else
+                                        "No"
+                        )
+                    }
+
+                    Row() {
+                        Text(
+                            "Precio: "+
+                                    formatearDouble(resena.precio_tapa) +
+                                    " € x " +
+                                    resena.tamano +
+                                    " = " +
+                                    calcularPrecio(resena) +
+                                    " €"
+                        )
+                    }
+
+                    Row() {
+                        Text(
+                            "Descuento estudiante: -" +
+                                    formatearDouble(calculaDescuento(resena)) +
+                                    " €"
+                        )
+                    }
+
+                    Row() {
+                        Text(
+                            "Precio final: " +
+                                    calculaPrecioFinal(resena) +
+                                    " €"
+                        )
+                    }
+                }
+            }
+    }
+}
+
+fun calcularPrecio(resena: Resena): String{
+    return formatearDouble(resena.precio_tapa * resena.tamano)
+}
+fun calculaDescuento(resena: Resena): Double{
+    if(resena.descuento_estudiante){
+        return (resena.precio_tapa * resena.tamano) * 0.1
+    }
+    else
+        return 0.0
+}
+
+fun calculaPrecioFinal(resena: Resena): String{
+    return formatearDouble((resena.precio_tapa * resena.tamano) - calculaDescuento(resena))
+}
+
+fun formatearDouble(valor: Double): String {
+    return "%.2f".format(Locale("es", "ES"), valor)
 }

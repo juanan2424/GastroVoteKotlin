@@ -27,11 +27,13 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 
 @Composable
-fun botones(onLimpiar: () -> Unit, resena: Resena) {
-
-    var mostrarCaja by remember { mutableStateOf(false) }
+fun botones(
+    onLimpiar: () -> Unit,
+    onPublicarResena: () -> Unit,
+) {
 
     Column() {
         Row(
@@ -57,7 +59,7 @@ fun botones(onLimpiar: () -> Unit, resena: Resena) {
 
             Button(
                 onClick = {
-                    mostrarCaja = true
+                    onPublicarResena()
                 },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(
@@ -68,53 +70,6 @@ fun botones(onLimpiar: () -> Unit, resena: Resena) {
             }
         }
 
-        mostarResena(mostrarCaja, resena)
-
-
     }
 }
 
-@Composable
-fun mostarResena(mostrarCaja: Boolean, resena: Resena){
-    Row() {
-        if(mostrarCaja)
-            Card (
-                modifier = Modifier
-                    .fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = colorResource(R.color.naranja_suave)),
-                shape = RoundedCornerShape(16.dp)
-            ){
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(6.dp)
-                ) {
-                    Text( resena.nombre_tapa + " · " +resena.nombre_bar)
-
-                    Row() {
-                        Text(stringArrayResource(R.array.raciones)[resena.tamano-1])
-
-                        Text(
-                            " · " +
-                                    stringResource(R.string.puntuacion) +
-                                    "/5 ("
-                                    + stringArrayResource(R.array.string_estrellas)[resena.numEstrellas-1] +
-                                    ")"
-                        )
-                    }
-
-                    Row() {
-                        Text(
-                            "Calidad-precio: " +
-                                    resena.calidad+
-                                    "/10 · Me gusta: "+
-                                    if (resena.me_gusta)
-                                        "Sí"
-                                    else
-                                        "No"
-                        )
-                    }
-                }
-            }
-    }
-}

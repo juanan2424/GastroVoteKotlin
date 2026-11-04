@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 data class Resena(
     val nombre_bar: String,
     val nombre_tapa: String,
+    val precio_tapa: Double,
     var tamano: Int = 1,
     var numEstrellas: Int = 1,
     var calidad: Int = 5,
