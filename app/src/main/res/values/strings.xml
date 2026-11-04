@@ -17,7 +17,14 @@
     <string name="comentario">Introduce aquí tu comentario</string>
     <string name="limpiar">LIMPIAR</string>
     <string name="publicar">PUBLICAR RESEÑA</string>
-
+    <string name="resumen_calidad">Calidad-precio: </string>
+    <string name="resumen_me_gusta">/10 · Me gusta: </string>
+    <string name="resumen_si">Sí</string>
+    <string name="resumen_no">No</string>
+    <string name="resumen_descuento">Descuento estudiante: -</string>
+    <string name="resumen_precio_final">Precio final: </string>
+    <string name="progreso_rutas">Rutas </string>
+    <string name="progreso_bares"> de 8 bares</string>
 
 
     <string-array name="bares">

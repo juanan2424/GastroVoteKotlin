@@ -209,7 +209,7 @@ fun barraProgreso(visitados: Int){
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        Text("Rutas " + visitados + " de 8 bares")
+        Text(stringResource(R.string.progreso_rutas) + visitados + stringResource(R.string.progreso_bares))
 
         LinearProgressIndicator(
             progress = {
@@ -242,50 +242,50 @@ fun mostarResena(mostrarCaja: Boolean, resena: Resena){
 
                         Text(
                             " · " +
-                                    stringResource(R.string.puntuacion) +
-                                    "/5 ("
-                                    + stringArrayResource(R.array.string_estrellas)[resena.numEstrellas-1] +
-                                    ")"
+                            resena.numEstrellas +
+                            "/5 (" +
+                            stringArrayResource(R.array.string_estrellas)[resena.numEstrellas-1] +
+                            ")"
                         )
                     }
 
                     Row() {
                         Text(
-                            "Calidad-precio: " +
-                                    resena.calidad+
-                                    "/10 · Me gusta: "+
-                                    if (resena.me_gusta)
-                                        "Sí"
-                                    else
-                                        "No"
+                            stringResource(R.string.resumen_calidad) +
+                            resena.calidad+
+                            stringResource(R.string.resumen_me_gusta)+
+                                if (resena.me_gusta)
+                                    stringResource(R.string.resumen_si)
+                                else
+                                    stringResource(R.string.resumen_no)
                         )
                     }
 
                     Row() {
                         Text(
                             "Precio: "+
-                                    formatearDouble(resena.precio_tapa) +
-                                    " € x " +
-                                    resena.tamano +
-                                    " = " +
-                                    calcularPrecio(resena) +
-                                    " €"
+                            formatearDouble(resena.precio_tapa) +
+                            " € x " +
+                            resena.tamano +
+                            " = " +
+                            calcularPrecio(resena) +
+                            " €"
                         )
                     }
 
                     Row() {
                         Text(
-                            "Descuento estudiante: -" +
-                                    formatearDouble(calculaDescuento(resena)) +
-                                    " €"
+                            stringResource(R.string.resumen_descuento) +
+                            formatearDouble(calculaDescuento(resena)) +
+                            " €"
                         )
                     }
 
                     Row() {
                         Text(
-                            "Precio final: " +
-                                    calculaPrecioFinal(resena) +
-                                    " €"
+                             stringResource(R.string.resumen_precio_final)+
+                             calculaPrecioFinal(resena) +
+                             " €"
                         )
                     }
                 }
