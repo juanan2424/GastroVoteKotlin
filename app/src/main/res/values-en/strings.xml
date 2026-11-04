@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">GastroVote</string>
+    <string name="titulo">GastroVote</string>
+    <string name="subtitulo">Tapas Route</string>
+    <string name="subapartado1">CHOOSE THE BAR</string>
+    <string name="subapartado2">YOUR REVIEW</string>
+    <string name="tamano">Size</string>
+    <string name="puntuacion">Rating</string>
+    <string name="calidad">Value for Money</string>
+    <string name="vegetariana">Vegetarian</string>
+    <string name="sin_gluten">Gluten-free</string>
+    <string name="picante">Spicy</string>
+    <string name="me_gusta">Like</string>
+    <string name="te_gusta">You like this tapa!</string>
+    <string name="no_te_gusta">You dont like this tapa!</string>
+    <string name="descuento_estudiante">Student discount (10%)</string>
+    <string name="comentario">Enter your comment here</string>
+    <string name="limpiar">CLEAR</string>
+    <string name="publicar">PUBLISH REVIEW</string>
+    <string name="resumen_calidad">Value for money: </string>
+    <string name="resumen_me_gusta">/10 · Like: </string>
+    <string name="resumen_si">Yes</string>
+    <string name="resumen_no">No</string>
+    <string name="resumen_descuento">Student discount: -</string>
+    <string name="resumen_precio_final">Final price: </string>
+    <string name="progreso_rutas">Routes: </string>
+    <string name="progreso_bares"> out of 8 bars</string>
+    <string name="toast_bar_favorito">Added to favourites</string>
+    <string name="toast_bar_no_favorito">Removed from favourites</string>
+    <string name="toast_puntua">Rate the tapa before continuing</string>
+    <string name="toast_resena">Review published!</string>
+    <string name="toast_formulario">Form cleared</string>
+
+
+    <string-array name="descripciones">
+        <item>Crispy bread ring topped with potato salad and anchovy.</item>
+        <item>Traditional Murcian potato salad with potatoes and tuna.</item>
+        <item>Tender roasted octopus with oil and spices.</item>
+        <item>Creamy homemade croquettes with a traditional filling.</item>
+        <item>Potatoes served with a mildly spicy sauce.</item>
+        <item>Pork cooked in a stew with fresh tomato.</item>
+        <item>Battered and fried prawn, crispy on the outside.</item>
+        <item>Juicy Spanish omelette made with potatoes and eggs.</item>
+    </string-array>
+
+    <integer-array name="estrellas">
+        <item>1</item>
+        <item>4</item>
+        <item>3</item>
+        <item>5</item>
+        <item>2</item>
+        <item>4</item>
+        <item>3</item>
+        <item>5</item>
+    </integer-array>
+
+    <string-array name="precios">
+        <item>3.50</item>
+        <item>4.00</item>
+        <item>5.50</item>
+        <item>3.00</item>
+        <item>4.50</item>
+        <item>6.00</item>
+        <item>3.50</item>
+        <item>2.50</item>
+    </string-array>
+
+    <string-array name="raciones">
+        <item>Tapa</item>
+        <item>Half portion</item>
+        <item>Full portion</item>
+    </string-array>
+
+    <string-array name="string_estrellas">
+        <item>Not rated</item>
+        <item>Poor</item>
+        <item>Could be better</item>
+        <item>Good</item>
+        <item>Very good</item>
+        <item>Outstanding</item>
+    </string-array>
+
+</resources>

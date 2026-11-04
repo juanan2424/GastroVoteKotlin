@@ -54,6 +54,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.traceEventEnd
 import androidx.compose.ui.res.integerArrayResource
 import androidx.compose.ui.res.stringArrayResource
 import java.util.Locale
@@ -109,6 +110,10 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
 
     val listaResenas = remember {mutableStateListOf<Resena>()}
 
+    val contexto = LocalContext.current
+    val puntua_tapa = stringResource(R.string.toast_puntua)
+    val resena_publicada = stringResource(R.string.toast_resena)
+
     Column(
         modifier = Modifier
             .statusBarsPadding()
@@ -149,14 +154,28 @@ fun PantallaValoracion(modifier: Modifier = Modifier) {
             botones(
                 onLimpiar = { limpiarFormulario()},
                 onPublicarResena = {
-                    val posicionListaResena = listaResenas.indexOfFirst {
-                        it.nombre_bar == resena.nombre_bar
-                    }
+                    if(resena.numEstrellas==0)
+                        Toast.makeText(
+                            contexto,
+                            puntua_tapa,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    else{
+                        val posicionListaResena = listaResenas.indexOfFirst {
+                            it.nombre_bar == resena.nombre_bar
+                        }
 
-                    if(posicionListaResena == -1)
-                        listaResenas.add(resena)
-                    else
-                        listaResenas[posicionListaResena] = resena
+                        if(posicionListaResena == -1)
+                            listaResenas.add(resena.copy())
+                        else
+                            listaResenas[posicionListaResena] = resena.copy()
+
+                        Toast.makeText(
+                            contexto,
+                            resena_publicada,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
 
                 },
             )

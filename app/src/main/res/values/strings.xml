@@ -23,11 +23,16 @@
     <string name="resumen_no">No</string>
     <string name="resumen_descuento">Descuento estudiante: -</string>
     <string name="resumen_precio_final">Precio final: </string>
-    <string name="progreso_rutas">Rutas </string>
+    <string name="progreso_rutas">Rutas: </string>
     <string name="progreso_bares"> de 8 bares</string>
+    <string name="toast_bar_favorito">Añadido a favoritos</string>
+    <string name="toast_bar_no_favorito">Quitado de favoritos</string>
+    <string name="toast_puntua">Puntúa la tapa antes de continuar</string>
+    <string name="toast_resena">¡Reseña publicada!</string>
+    <string name="toast_formulario">Formulario Limpio</string>
 
 
-    <string-array name="bares">
+    <string-array name="bares" translatable="false">
         <item>Taberna La Marinera</item>
         <item>Bar El Rincón Murciano</item>
         <item>La Tasca del Puerto</item>
@@ -38,7 +43,7 @@
         <item>Bar La Caña Dorada</item>
     </string-array>
 
-    <string-array name="tapas">
+    <string-array name="tapas" translatable="false">
         <item>Marinera</item>
         <item>Ensaladilla murciana</item>
         <item>Pulpo al horno</item>
@@ -90,6 +95,7 @@
 
     <string-array name="string_estrellas">
         <item>Sin puntuar</item>
+        <item>Deficiente</item>
         <item>Mejorable</item>
         <item>Correcta</item>
         <item>Muy buena</item>

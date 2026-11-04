@@ -9,7 +9,7 @@ data class Resena(
     val nombre_tapa: String,
     val precio_tapa: Double,
     var tamano: Int = 1,
-    var numEstrellas: Int = 1,
+    var numEstrellas: Int = 0,
     var calidad: Int = 5,
     var vegetariana: Boolean = false,
     var sin_gluten: Boolean = false,

@@ -45,7 +45,7 @@ fun FormularioResena( resena: Resena,
 
     var tamano by remember { mutableIntStateOf(1) }
 
-    var numEstrellas by remember { mutableIntStateOf(1) }
+    var numEstrellas by remember { mutableIntStateOf(0) }
 
     var calidad by remember { mutableIntStateOf(5) }
 
@@ -61,7 +61,7 @@ fun FormularioResena( resena: Resena,
 
     val limpiarFormulario = {
         tamano = 1
-        numEstrellas = 1
+        numEstrellas = 0
         calidad = 5
         vegetariana = false
         sin_gluten = false
@@ -177,9 +177,10 @@ fun radioButtons(tamano : Int, cambiarTamano: (Int) -> Unit ){
 
 
 @Composable
-fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit){
+fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit) {
     Column() {
-        Text(stringResource(R.string.puntuacion),
+        Text(
+            stringResource(R.string.puntuacion),
             fontSize = 15.sp,
             fontWeight = FontWeight(550)
         )
@@ -187,18 +188,16 @@ fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit){
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            for(valor in 1..5){
+            for (valor in 1..5) {
 
                 IconToggleButton(
-                    checked =
-                        if (numEstrellas >= valor)
-                            true
-                        else
-                            false,
-                    onCheckedChange = { onChangeEstrellas(valor) }
+                    checked = numEstrellas >= valor,
+                    onCheckedChange = {
+                        onChangeEstrellas(valor)
+                    }
                 ) {
                     Icon(
-                        imageVector = if(numEstrellas >= valor)
+                        imageVector = if (numEstrellas >= valor)
                             Icons.Default.Star
                         else
                             Icons.Default.StarBorder,
@@ -209,13 +208,10 @@ fun estrellas(numEstrellas: Int, onChangeEstrellas: (Int) -> Unit){
                 }
             }
 
-            Text(stringArrayResource(R.array.string_estrellas)[numEstrellas-1])
-
-
-
-
+            Text(
+                stringArrayResource(R.array.string_estrellas)[numEstrellas]
+            )
         }
-
     }
 }
 

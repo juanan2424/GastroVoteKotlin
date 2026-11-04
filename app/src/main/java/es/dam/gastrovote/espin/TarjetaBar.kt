@@ -1,5 +1,6 @@
 package es.dam.gastrovote.espin
 
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,18 +19,25 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
+
+    val contexto = LocalContext.current
+    val mensajeFavorito = stringResource(R.string.toast_bar_favorito)
+    val mensajeNoFavorito = stringResource(R.string.toast_bar_no_favorito)
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -51,30 +59,33 @@ fun TarjetaBar(bar: Bar, cambiarLike: (Boolean) -> Unit){
                     color = colorResource(R.color.marron)
                     )
 
-                if (bar.meGusta)
-                    IconButton(onClick = { cambiarLike( !bar.meGusta ) },
-                    colors = IconButtonDefaults.iconButtonColors(
-                        contentColor = colorResource(R.color.marron)
-                    )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Favorite ,
-                            contentDescription = "Corazón lleno"
-                        )
-                    }
-                else
-                    IconButton(
-                        onClick = { cambiarLike( !bar.meGusta ) },
-                        colors = IconButtonDefaults.iconButtonColors(
-                            contentColor = colorResource(R.color.marron),
-                        )
+                IconToggleButton(
+                    checked = bar.meGusta,
+                    onCheckedChange = { nuevoLike ->
+                        cambiarLike(nuevoLike)
 
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.FavoriteBorder,
-                            contentDescription = "Corazón vacío"
-                        )
-                    }
+                        Toast.makeText(
+                            contexto,
+                            if (nuevoLike)
+                                mensajeFavorito
+                            else
+                                mensajeNoFavorito,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    },
+                    colors = IconButtonDefaults.iconToggleButtonColors(
+                        contentColor = colorResource(R.color.marron),
+                        checkedContentColor = colorResource(R.color.marron)
+                    )
+                ) {
+                    Icon(
+                        imageVector = if (bar.meGusta)
+                            Icons.Default.Favorite
+                        else
+                            Icons.Default.FavoriteBorder,
+                        contentDescription = null
+                    )
+                }
             }
 
             Row(
