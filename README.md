@@ -80,19 +80,19 @@ GastroVote/
 | Medium Tablet | Horizontal  | Comprobar que los componentes se distribuyen correctamente. | Funcionalidad correcta diseño mejorable, pues la foto se queda pequeña y se nota que no está creado para este tipo de pantallas |
 | Medium Phone  | Vertical    | Comprobar mediante desplazamiento que se puede acceder a todos los elementos. | Funcionalidad y diseño ideal                                                                                                  |
 
-### 1. Medium Phone
+#### Medium Phone
 
 | Captura 1                                                 | Captura 2 |
 |-----------------------------------------------------------|---|
 | ![Medium Phone 1](capturas/1_MediumPhone_1.png) | ![Medium Phone 2](capturas/1_MediumPhone_2.png) |
 
-### 2. Medium Tablet
+#### Medium Tablet
 
 | Captura 1 | Captura 2 |
 |---|---|
 | ![Medium Tablet 1](capturas/1_MediumTablet_1.png) | ![Medium Tablet 2](capturas/1_MediumTablet_2.png) |
 
-### 3. Small Phone
+#### Small Phone
 
 | Captura 1 | Captura 2 |
 |---|---|
@@ -100,10 +100,22 @@ GastroVote/
 
 ### 2. Tema claro y tema oscuro
 
-| Tema | Comprobación | Resultado |
-|---|---|---|
-| Claro | Comprobar colores, textos y componentes. | ☐ |
-| Oscuro | Comprobar colores, textos y componentes. | ☐ |
+| Tema | Comprobación | Resultado     |
+|---|---|---------------|
+| Claro | Comprobar colores, textos y componentes. | Satisfactorio |
+| Oscuro | Comprobar colores, textos y componentes. | Satisfactorio            |
+
+#### Light Mode
+
+| Captura 1                          | Captura 2                          |
+|------------------------------------|------------------------------------|
+| ![Light 1](capturas/2_Light_1.png) | ![Light 2](capturas/2_Light_2.png) |
+
+#### Dark Mode
+
+| Captura 1                        | Captura 2                        |
+|----------------------------------|----------------------------------|
+| ![Dark 1](capturas/2_Dark_1.png) | ![Dark 2](capturas/2_Dark_2.png) |
 
 ### 3. Idiomas
 
@@ -112,24 +124,43 @@ GastroVote/
 | Español | Comprobar que los textos aparecen en español. | Correcto  |
 | Inglés | Comprobar que los textos aparecen en inglés. | Correcto  |
 
+#### Español
+
+| Captura 1                              | Captura 2                              |
+|----------------------------------------|----------------------------------------|
+| ![español 1](capturas/3_espanol_1.png) | ![español 2](capturas/3_espanol_2.png) |
+
+#### Inglés
+
+| Captura 1                            | Captura 2                            |
+|--------------------------------------|--------------------------------------|
+| ![ingles 1](capturas/3_ingles_1.png) | ![ingles 2](capturas/3_ingles_2.png) |
+
 ### 4. Tamaño máximo de fuente
 
 | Configuración | Comprobación | Resultado |
-|---|---|---|
-| Tamaño de fuente del sistema al máximo | Comprobar que los textos siguen siendo legibles y que no se cortan los elementos de la interfaz. | ☐ |
+|---|---|-----------|
+| Tamaño de fuente del sistema al máximo | Comprobar que los textos siguen siendo legibles y que no se cortan los elementos de la interfaz. | Mejorable |
+
+| Captura 1                                      | Captura 2                                      |
+|------------------------------------------------|------------------------------------------------|
+| ![letraGrande 1](capturas/4_letraGrande_1.png) | ![letraGrande 2](capturas/4_letraGrande_2.png) |
 
 ### 5. Casos límite
 
-| Caso | Comprobación | Resultado |
-|---|---|---|
-| Navegación con ◀ | Recorrer todos los bares y comprobar que desde el primero se pasa al último. | ☐ |
-| Navegación con ▶ | Recorrer todos los bares y comprobar que desde el último se pasa al primero. | ☐ |
-| Publicar sin estrellas | Comprobar que se puede publicar una reseña sin seleccionar estrellas. | ☐ |
-| Precio según tamaño | Comprobar el precio con cada tamaño de tapa. | ☐ |
-| Precio con descuento | Comprobar el precio con cada tamaño y con el descuento aplicado. | ☐ |
-| Precio sin descuento | Comprobar el precio con cada tamaño sin aplicar el descuento. | ☐ |
-| Reseñar dos veces el mismo bar | Comprobar que la segunda reseña sustituye a la anterior y no se duplica. | ☐ |
-| Cancelar el diálogo de Limpiar | Comprobar que al cancelar se mantienen los datos del formulario. | ☐ |
+| Caso | Comprobación | Resultado                                                                |
+|---|---|--------------------------------------------------------------------------|
+| Navegación con ◀ | Recorrer todos los bares y comprobar que desde el primero se pasa al último. | Funciona adecuadamente                                                   |
+| Navegación con ▶ | Recorrer todos los bares y comprobar que desde el último se pasa al primero. | Funciona adecuadamente                                                   |
+| Publicar sin estrellas | Comprobar que se puede publicar una reseña sin seleccionar estrellas. | Muestra un Toast indicando que se debe seleccionar algún nº de estrellas |
+| Precio según tamaño | Comprobar el precio con cada tamaño de tapa. | Funciona adecuadamente                                                                       |
+| Precio con descuento | Comprobar el precio con cada tamaño y con el descuento aplicado. | Funciona adecuadamente                                                                       |
+| Precio sin descuento | Comprobar el precio con cada tamaño sin aplicar el descuento. | Funciona adecuadamente                                                                       |
+| Reseñar dos veces el mismo bar | Comprobar que la segunda reseña sustituye a la anterior y no se duplica. | Funciona adecuadamente                                                                       |
+| Cancelar el diálogo de Limpiar | Comprobar que al cancelar se mantienen los datos del formulario. | Funciona adecuadamente                                                                       |
+
+### 6. Uso del Layout Inspector
+Durante las pruebas de GastroVote en una Medium Tablet, observé que el texto de las etiquetas del formulario aparecía demasiado separado de los campos correspondientes. Utilicé el Layout Inspector para inspeccionar los componentes y comprobé que algunos Text tenían un padding excesivo.
 
 ## Uso
 
